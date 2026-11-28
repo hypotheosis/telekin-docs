@@ -48,12 +48,17 @@ reminds you of it at the start of every session.
 
 - To write, call `open_changeset` once and pass its handle as `changeset`
   to every edit and to `publish`. Nothing is saved until `publish`.
-- The catalog only improves when it grows. When we establish something
-  new (how something works, a fix, a decision, a preference), or find
-  something in Telekin that's out of date, add or update the matching
-  concept by default, without asking: `create_concept` for new ones (with
-  an `index_summary`), and a `log` entry describing the change. Then tell
-  me what you saved, so I can say if I don't want it kept.
+- Save what I'd want you to know in a later session: when we establish
+  how something is built or reached, a root cause, a fix, a decision or a
+  preference, or find something in Telekin that's out of date, add or
+  update the matching concept: `create_concept` for new ones (with an
+  `index_summary`), and a `log` entry describing the change. Don't save
+  what the code or its history already records, one-off tasks, or things
+  that only matter to this session.
+- Save without asking when I said it or we settled it; ask first when
+  you'd be inferring. Save at a natural stopping point (a fix confirmed, a
+  decision made), not after every step, and tell me in one line what you
+  saved, so I can say if I don't want it kept.
 - Write with the server's tools (`create_concept`, `edit_document`,
   `replace_body`, `set_frontmatter`). Never rebuild whole files, and never
   type timestamps; the server writes them.
