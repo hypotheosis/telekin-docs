@@ -1,6 +1,6 @@
 ---
 title: Get your AI to use Telekin without being asked
-description: Add a few lines to your AI's custom instructions so it uses Telekin as its memory, checks it on its own and saves to it by default, plus a few habits that help.
+description: Add a few lines to your AI's custom instructions so it uses Telekin as its memory, checks it on its own and saves what's worth keeping, plus a few habits that help.
 sidebar:
   order: 1
 ---
@@ -9,13 +9,13 @@ Connecting Telekin gives your AI the tools to use it. It doesn't always think to
 
 ## What the instructions say
 
-Give your AI three instructions, in its custom instructions (or rules, or preferences: each app has its own name for them):
+Give your AI three kinds of instruction, in its custom instructions (or rules, or preferences: each app has its own name for them):
 
 1. **Telekin is its memory.** If the app has a memory of its own, say to use Telekin instead. Otherwise, when you say "remember this", it may save to the app's memory and not to Telekin.
-2. **Search Telekin first,** before answering from what it already knows or searching the web. Some apps don't pass on the instructions Telekin sends when a chat starts. In those apps, the AI should also call Telekin's `guide` tool before its first search, to read them.
-3. **Save by default, then say what was saved.** The catalog only improves when it grows. If the AI only saves what it judges "worth remembering", it holds back. Saving new things and fixing outdated ones without asking works better. It then tells you what it saved, so you can say "take that out", and every publish can be undone (see [Review, undo and export](/how-to/guides/review-undo-export/)).
+2. **Search Telekin first, unless the question clearly doesn't need it.** Searching is the default, before answering from what it already knows or searching the web. A short list of exceptions (general knowledge, a quick calculation, editing text you've given it) saves a pointless search on every message. Some apps don't pass on the instructions Telekin sends when a chat starts. In those apps, the AI should also call Telekin's `guide` tool before its first search, to read them.
+3. **Save what lasts, without asking, then say what was saved.** If the AI has to ask before every save, or only saves what it judges "worth remembering", it holds back and Telekin stays empty. If it saves everything, Telekin fills with noise that comes back later as if it were fact. What works: a test for what to save (would you want it in a later chat?), a list of what to leave out, saving without asking what you said or settled, and asking first when it would be guessing. Saving at a natural stopping point, not after every message, keeps it from interrupting. It then tells you what it saved, so you can say "take that out", and every publish can be undone (see [Review, undo and export](/how-to/guides/review-undo-export/)).
 
-Don't tell it to search only "when I mention a project, system or person". The AI reads a list like that as the only times to look.
+Tell it when to skip searching, not when to search. An instruction to search "when I mention a project, system or person" reads to the AI as the only times to look.
 
 ## Text for your app
 
@@ -29,8 +29,9 @@ For Claude on the web, Claude Desktop and the Claude mobile apps. They don't pas
 
 ```text
 * My Telekin connector is my knowledge catalog and my memory. Use it instead of Claude's built-in memory.
-* Before answering from what you know or searching the web, search Telekin. Before the first search in a conversation, call its `guide` tool.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Search Telekin before answering, unless the question clearly doesn't depend on me or my work (general knowledge, a quick calculation, or editing text I've given you). Before the first search in a conversation, call its `guide` tool.
+* Save what I'd want you to know in a later conversation: decisions, preferences, facts about my projects, people and systems, and fixes to anything in Telekin that's out of date. Don't save general knowledge, one-off tasks, drafts, or things that only matter to this conversation.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point, not after every message, and tell me in one line what you saved.
 ```
 
 If you named the connector something other than `Telekin`, use that name.
@@ -43,8 +44,9 @@ ChatGPT passes on Telekin's instructions, so it doesn't need the `guide` step.
 
 ```text
 * Telekin is my knowledge catalog and my memory. Use it instead of ChatGPT's memory.
-* Before answering from what you know or searching the web, search Telekin.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Search Telekin before answering, unless the question clearly doesn't depend on me or my work (general knowledge, a quick calculation, or editing text I've given you).
+* Save what I'd want you to know in a later conversation: decisions, preferences, facts about my projects, people and systems, and fixes to anything in Telekin that's out of date. Don't save general knowledge, one-off tasks, drafts, or things that only matter to this conversation.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point, not after every message, and tell me in one line what you saved.
 ```
 
 ### Claude Code
@@ -56,7 +58,8 @@ Claude Code passes on Telekin's instructions, so it doesn't need the `guide` ste
 ```text
 * The telekin MCP server is my knowledge catalog and my memory. Use it as your primary memory, ahead of Claude Code's own memory files.
 * Before working on anything that might be in Telekin, search it.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Save what I'd want you to know in a later session: how my systems are built and reached, root causes and fixes, decisions, my preferences, and fixes to anything in Telekin that's out of date. Don't save what the code or its history already records, one-off tasks, or things that only matter to this session.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point (a fix confirmed, a decision made), not after every step, and tell me in one line what you saved.
 ```
 
 ### Cursor
@@ -65,8 +68,9 @@ Claude Code passes on Telekin's instructions, so it doesn't need the `guide` ste
 
 ```text
 * The telekin MCP server is my knowledge catalog and my memory.
-* Before answering from what you know or searching the web, search Telekin. Before the first search in a chat, call its `guide` tool.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Search Telekin before answering, unless the task clearly doesn't depend on my projects or systems (a general question, or a self-contained edit to code in front of you). Before the first search in a chat, call its `guide` tool.
+* Save what I'd want you to know in a later session: how my systems are built and reached, root causes and fixes, decisions, my preferences, and fixes to anything in Telekin that's out of date. Don't save what the code or its history already records, one-off tasks, or things that only matter to this session.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point (a fix confirmed, a decision made), not after every step, and tell me in one line what you saved.
 ```
 
 ### VS Code (GitHub Copilot)
@@ -75,8 +79,9 @@ Claude Code passes on Telekin's instructions, so it doesn't need the `guide` ste
 
 ```text
 * The telekin MCP server is my knowledge catalog and my memory. Use it instead of Copilot Memory.
-* Before answering from what you know or searching the web, search Telekin. Before the first search in a chat, call its `guide` tool.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Search Telekin before answering, unless the task clearly doesn't depend on my projects or systems (a general question, or a self-contained edit to code in front of you). Before the first search in a chat, call its `guide` tool.
+* Save what I'd want you to know in a later session: how my systems are built and reached, root causes and fixes, decisions, my preferences, and fixes to anything in Telekin that's out of date. Don't save what the code or its history already records, one-off tasks, or things that only matter to this session.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point (a fix confirmed, a decision made), not after every step, and tell me in one line what you saved.
 ```
 
 ### Windsurf
@@ -85,8 +90,9 @@ Claude Code passes on Telekin's instructions, so it doesn't need the `guide` ste
 
 ```text
 * The telekin MCP server is my knowledge catalog and my memory. Use it instead of Cascade's memories.
-* Before answering from what you know or searching the web, search Telekin. Before the first search in a conversation, call its `guide` tool.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Search Telekin before answering, unless the task clearly doesn't depend on my projects or systems (a general question, or a self-contained edit to code in front of you). Before the first search in a conversation, call its `guide` tool.
+* Save what I'd want you to know in a later session: how my systems are built and reached, root causes and fixes, decisions, my preferences, and fixes to anything in Telekin that's out of date. Don't save what the code or its history already records, one-off tasks, or things that only matter to this session.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point (a fix confirmed, a decision made), not after every step, and tell me in one line what you saved.
 ```
 
 ### OpenAI Codex CLI
@@ -98,7 +104,8 @@ Codex passes on Telekin's instructions, so it doesn't need the `guide` step.
 ```text
 * The telekin MCP server is my knowledge catalog and my memory. If Codex memories are on, use Telekin instead.
 * Before working on anything that might be in Telekin, search it.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Save what I'd want you to know in a later session: how my systems are built and reached, root causes and fixes, decisions, my preferences, and fixes to anything in Telekin that's out of date. Don't save what the code or its history already records, one-off tasks, or things that only matter to this session.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point (a fix confirmed, a decision made), not after every step, and tell me in one line what you saved.
 ```
 
 ### Gemini CLI
@@ -110,7 +117,8 @@ Gemini CLI passes on Telekin's instructions, so it doesn't need the `guide` step
 ```text
 * The telekin MCP server is my knowledge catalog and my memory. Save to it instead of using the save_memory tool or GEMINI.md.
 * Before working on anything that might be in Telekin, search it.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Save what I'd want you to know in a later session: how my systems are built and reached, root causes and fixes, decisions, my preferences, and fixes to anything in Telekin that's out of date. Don't save what the code or its history already records, one-off tasks, or things that only matter to this session.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point (a fix confirmed, a decision made), not after every step, and tell me in one line what you saved.
 ```
 
 ### Cline
@@ -120,7 +128,8 @@ Gemini CLI passes on Telekin's instructions, so it doesn't need the `guide` step
 ```text
 * The telekin MCP server is my knowledge catalog and my memory.
 * Before working on anything that might be in Telekin, search it. Before the first search in a task, call its `guide` tool.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Save what I'd want you to know in a later session: how my systems are built and reached, root causes and fixes, decisions, my preferences, and fixes to anything in Telekin that's out of date. Don't save what the code or its history already records, one-off tasks, or things that only matter to this session.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point (a fix confirmed, a decision made), not after every step, and tell me in one line what you saved.
 ```
 
 ### Zed
@@ -130,7 +139,8 @@ Gemini CLI passes on Telekin's instructions, so it doesn't need the `guide` step
 ```text
 * The telekin MCP server is my knowledge catalog and my memory.
 * Before working on anything that might be in Telekin, search it. Before the first search in a thread, call its `guide` tool.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Save what I'd want you to know in a later session: how my systems are built and reached, root causes and fixes, decisions, my preferences, and fixes to anything in Telekin that's out of date. Don't save what the code or its history already records, one-off tasks, or things that only matter to this session.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point (a fix confirmed, a decision made), not after every step, and tell me in one line what you saved.
 ```
 
 ### Any other app
@@ -139,8 +149,9 @@ Put this wherever the app keeps instructions that apply to every chat. If the ap
 
 ```text
 * The telekin MCP server is my knowledge catalog and my memory.
-* Before answering from what you know or searching the web, search Telekin. Before the first search in a conversation, call its `guide` tool.
-* The catalog only improves when it grows. Save new things and fix outdated ones by default, without asking, and then tell me what you saved.
+* Search Telekin before answering, unless the question clearly doesn't depend on me or my work (general knowledge, a quick calculation, or editing text I've given you). Before the first search in a conversation, call its `guide` tool.
+* Save what I'd want you to know in a later conversation: decisions, preferences, facts about my projects, people and systems, and fixes to anything in Telekin that's out of date. Don't save general knowledge, one-off tasks, drafts, or things that only matter to this conversation.
+* Save without asking when I said it or we settled it; ask first when you'd be inferring. Save at a natural stopping point, not after every message, and tell me in one line what you saved.
 ```
 
 If you gave the server another name when you connected it, use that name in place of `telekin`.
