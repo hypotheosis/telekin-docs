@@ -25,7 +25,7 @@ When you ask your AI to remember something, Telekin tells it to save it to your 
 
 ## Writing (always as a draft first)
 
-Nothing your AI writes is visible until it publishes. Until then it sits in a draft, called a changeset, that you can look over and throw away.
+Nothing your AI writes is visible until it publishes. Until then it sits in a draft, called a changeset, that you can look over and throw away. A draft belongs to you, not to the app that opened it: any of your own connections that reaches the memory can look at it or check it, and one that can write to the memory can also change, discard or publish it.
 
 | Tool | What it does for you |
 |---|---|
@@ -39,10 +39,10 @@ Nothing your AI writes is visible until it publishes. Until then it sits in a dr
 | `log` | Adds a dated line to the catalog's change log. |
 | `index` | Lists a concept on its folder's contents page, or describes a folder on its parent's contents page. For a concept that's already listed, it changes that listing's one-line summary, for example to replace a placeholder description. |
 | `pending_changes` | Shows exactly what the draft would change, line by line. It also warns when someone else has published a page since the draft edited it: publishing would be refused, so the AI must redo that edit first. |
-| `lint` | Checks the draft, or the whole catalog, for mistakes such as broken links. |
-| `publish` | Makes the draft real, with a short message saying what changed. It can also publish a draft that another of your own connections opened; the published changes are credited to the connection that publishes. Editing or discarding that draft still needs the connection that opened it. |
+| `lint` | Checks the draft, or the whole catalog, for mistakes such as broken links. It can also check a draft that another of your own connections opened. |
+| `publish` | Makes the draft real, with a short message saying what changed. It can also publish a draft that another of your own connections opened; the published changes are credited to the connection that publishes. |
 | `discard` | Throws away some or all of a draft. Published concepts are untouched. |
-| `list_changesets` | Finds your open drafts again, for example after a chat is lost. It also lists drafts that another of your own connections (another app, key or console session) left open in a memory this connection can write to. |
+| `list_changesets` | Finds your open drafts again, for example after a chat is lost. It also lists drafts that another of your own connections (another app, key or console session) left open in a memory this connection reaches. |
 
 ## Tracking where facts came from
 
