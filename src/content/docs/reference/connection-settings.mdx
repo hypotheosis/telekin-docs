@@ -24,9 +24,9 @@ Every app that connects to Telekin needs the same few settings, whatever it call
 | Approving | **Allow access?** says what **Approve** grants. With one catalog, that's `write` on it (or `read`, if that's all your account has), as the default catalog. With several, choose under **Advanced Options**: tick the catalogs, choose `read` or `write` for each, pick a default catalog |
 | Sign-in time limit | Finish within 10 minutes of the page opening |
 | Staying connected | The app renews its access by itself. A connection unused for 30 days is disconnected, and you sign in again |
-| Revoking | **My grants** in your Telekin console, which also shows when each connection was last active |
+| Changing or revoking | **My grants** in your Telekin console, which also shows when each connection was last active |
 
-Each app you connect is approved separately, and reconnecting after a disconnect means approving again. An app that ran several sessions at once (Claude Code with parallel sessions, for example) stays signed in; you don't have to sign in again for each.
+Each app you connect is approved separately, and reconnecting after a disconnect means approving again. You don't need to reconnect to change what a connection reaches: on **My grants**, add or remove its catalogs or change `read` and `write` for each, up to your own access. A connection made from a sign-in code an admin gave you can only be narrowed. The change takes effect on the app's next request. An app that ran several sessions at once (Claude Code with parallel sessions, for example) stays signed in; you don't have to sign in again for each.
 
 ## A key
 
