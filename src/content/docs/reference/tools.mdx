@@ -54,7 +54,7 @@ A concept can carry files, such as a diagram, a PDF or a config file. They're ke
 | `attach_inline` | Adds a small text file (or a small file's bytes) to a concept, in a draft, directly in the tool call. Used for notes, configs and other short files, up to 256 KiB. |
 | `get_attachment` | Gives a file's size and type and a download link that lasts five minutes. For a small text file, it can also return the text itself, so your AI can read it. |
 | `move_attachment` | Moves a file to another concept, or renames it, and fixes every link to it. |
-| `purge_attachment` | Erases a file for good: its contents are removed from your memory and from every past version in the history, at once, without a draft. It can't be undone, and reverting brings back only a note that a file was removed. Only the memory's owners (for a team memory, the team's owners) can use it. |
+| `purge_attachment` | Erases a file for good: its contents are removed from your memory and from every past version in the history, at once, without a draft. It can't be undone, and reverting brings back only a note that a file was removed. Any other file in the memory with exactly the same contents is erased with it. Only the memory's owners (for a team memory, the team's owners) can use it. |
 
 ## Tracking where facts came from
 

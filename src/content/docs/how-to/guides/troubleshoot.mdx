@@ -75,7 +75,8 @@ Your AI says why. The usual reasons:
 - **The memory is full.** Attached files in one memory can take up to 1 GiB in all, counting every file ever published there, since the history keeps them. Deleting a file doesn't free its room; purging it does (only the memory's owners can). Or <a href={CONTACT_URL}>ask us</a> about more room.
 - **The upload link expired.** It lasts 10 minutes. Ask your AI to attach the file again for a fresh link.
 - **The upload couldn't reach Telekin.** Some AI apps, such as the Claude apps, run your AI's commands in a sandbox that blocks most internet access. Allow `app.telekin.ai` in the app's network settings for that sandbox, or, for a small text file, ask your AI to attach it inline (`attach_inline`, up to 256 KiB).
-- **"Attachments unavailable".** Telekin's file storage can't be reached right now. Your notes keep working; try the file again later.
+- **Your AI can't download an attached file.** The download link points at Telekin's file storage on Amazon S3, not at `app.telekin.ai`, so a sandbox may block it too. For a small text file, ask your AI to read it inline instead; otherwise, open the file from the [Reader](/how-to/guides/read-on-your-phone/), or allow the storage host the AI's error names in the sandbox's network settings.
+- **"The attachment storage is temporarily unavailable".** Telekin's file storage can't be reached right now. Your notes keep working; try the file again later.
 - **The file looks like it holds a secret.** Telekin checks text files for passwords and keys, as it does notes, and refuses them.
 
 ## Anything else
