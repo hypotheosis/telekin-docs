@@ -31,11 +31,13 @@ VS Code signs in in your browser with your Telekin account, so there's no key to
    }
    ```
 
-2. When the server starts, VS Code asks to sign in. Allow it, and your browser opens Telekin's page. If nothing asks, look for an **Authenticate** action on the server in the MCP server list.
+2. Start the server. VS Code opens the MCP config file with the new entry, but the server doesn't start on its own. Close the file, open the Command Palette, run **MCP: List Servers**, choose `telekin`, and choose **Start Server**. (While the file is open, you can instead use the **Start** link shown just above the `telekin` entry.)
 
-3. If you're not signed in to Telekin, sign in. The page, **Allow access?**, names VS Code and says what **Approve** gives it: with one memory (Telekin's screens call memories catalogs), that's **write** access to it, as the default. Choose **Approve**. With more than one memory, choose under **Advanced Options** first; you can change that later on **My grants** in your Telekin console. (**Deny** connects nothing.)
+3. When the server starts, VS Code asks to sign in. Allow it, and your browser opens Telekin's page. If nothing asks, look for an **Authenticate** action on the server in the MCP server list.
 
-4. Back in VS Code, `telekin` should show as running, with its tools listed.
+4. If you're not signed in to Telekin, sign in. The page, **Allow access?**, names VS Code and says what **Approve** gives it: with one memory (Telekin's screens call memories catalogs), that's **write** access to it, as the default. Choose **Approve**. With more than one memory, choose under **Advanced Options** first; you can change that later on **My grants** in your Telekin console. (**Deny** connects nothing.)
+
+5. Back in VS Code, `telekin` should show as running, with its tools listed.
 
 </Steps>
 
