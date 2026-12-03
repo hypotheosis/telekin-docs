@@ -61,6 +61,21 @@ Concepts live in folders, and every folder has an `index.md` - a contents page l
    └─ no-online-sales.md
 ```
 
+## Attached files
+
+A concept can also carry files, such as a diagram, a PDF or a config file, kept exactly as they were uploaded. They live in a folder named after the concept, with `.files` on the end, next to it. If Sam attached a screenshot and the site's config to the website concept:
+
+```text
+projects/
+├─ index.md
+├─ shop-website.md
+└─ shop-website.files/
+   ├─ homepage.png
+   └─ site-config.yaml
+```
+
+The concept can link to its files like any other page, for example `[homepage](/projects/shop-website.files/homepage.png)`. The text of text files can be searched; other files, such as images and PDFs, are kept but not searched.
+
 A catalog also has a `log.md` (a dated list of what changed) and an `AGENTS.md` (house rules your AI reads before writing). Your AI looks after all of these for you.
 
 Terms like *catalog* and *changeset* are explained in the [Glossary](/reference/glossary/).

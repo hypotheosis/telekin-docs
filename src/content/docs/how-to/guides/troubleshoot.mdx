@@ -67,6 +67,17 @@ The free plan allows only one custom connector — see [Connect Claude](/how-to/
 
 Most people don't need a catalog header at all, because Telekin already uses your default catalog, or your only one. If you use one, a misspelled name is silently ignored, with no error — check the spelling first. The full header spec is in [Connection settings](/reference/connection-settings/).
 
+## Attaching a file fails
+
+Your AI says why. The usual reasons:
+
+- **The file is too large.** One file can be at most 50 MiB.
+- **The memory is full.** Attached files in one memory can take up to 1 GiB in all, counting every file ever published there, since the history keeps them. Deleting a file doesn't free its room; purging it does (only the memory's owners can). Or <a href={CONTACT_URL}>ask us</a> about more room.
+- **The upload link expired.** It lasts 10 minutes. Ask your AI to attach the file again for a fresh link.
+- **The upload couldn't reach Telekin.** Some AI apps, such as the Claude apps, run your AI's commands in a sandbox that blocks most internet access. Allow `app.telekin.ai` in the app's network settings for that sandbox, or, for a small text file, ask your AI to attach it inline (`attach_inline`, up to 256 KiB).
+- **"Attachments unavailable".** Telekin's file storage can't be reached right now. Your notes keep working; try the file again later.
+- **The file looks like it holds a secret.** Telekin checks text files for passwords and keys, as it does notes, and refuses them.
+
 ## Anything else
 
 <a href={CONTACT_URL}>Send us a message</a> with a screenshot, or use [Send feedback](/feedback/). Leave any key out of the screenshot.
