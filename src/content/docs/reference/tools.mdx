@@ -16,8 +16,8 @@ When you ask your AI to remember something, Telekin tells it to save it to your 
 | Tool | What it does for you |
 |---|---|
 | `guide` | Gives your AI Telekin's instructions on how to use your memory: when to look, when to save, and how saving works. Telekin also sends these when a chat starts, but some AI apps, such as the Claude apps, don't pass them on, and keep most tools hidden until they're needed. Calling `guide` is how the AI reads them there. |
-| `search` | Looks for concepts (the pages in your memory) that match all of your words, and shows a short snippet of each hit. |
-| `get_concept` | Reads one concept in full, or just one section of a long one. If the section isn't there, it lists the sections that are. |
+| `search` | Looks for concepts (the pages in your memory) that match all of your words, and shows a short snippet of each hit. Asked to, it also searches the text of [files attached](#files-attached-to-a-concept) to your concepts, and lists those hits separately. |
+| `get_concept` | Reads one concept in full, or just one section of a long one. If the section isn't there, it lists the sections that are. It also lists the files attached to the concept. |
 | `read_document` | Reads a folder's contents page (`index.md`), the change log (`log.md`) or the catalog's house rules (`AGENTS.md`). |
 | `list_catalogs` | Shows which catalogs your connection can reach, by name and display name, and which one is in use right now. |
 | `whoami` | Says who the AI is acting for: your account, whether it signed in or uses a key, what it can reach, its default catalog, and Telekin's current time. |
@@ -44,6 +44,18 @@ Nothing your AI writes is visible until it publishes. Until then it sits in a dr
 | `discard` | Throws away some or all of a draft. Published concepts are untouched. |
 | `list_changesets` | Finds your open drafts again, for example after a chat is lost. It also lists drafts that another of your own connections (another app, key or console session) left open in a memory this connection reaches. |
 
+## Files attached to a concept
+
+A concept can carry files, such as a diagram, a PDF or a config file. They're kept as they were uploaded, in a `<concept>.files/` folder next to the concept (see [What a concept looks like](/reference/what-a-concept-looks-like/#attached-files)). Like any other change, a new or moved file sits in a draft until your AI publishes it.
+
+| Tool | What it does for you |
+|---|---|
+| `attach` | Adds a file to a concept, in a draft. Your AI gets a short-lived upload link (it lasts 10 minutes) and sends the file to it from its own computer, so the file doesn't pass through the chat. Some AI apps run in a sandbox that can't reach the link; there, small text files go through `attach_inline` instead. Attaching a file with a name the concept already has replaces that file. |
+| `attach_inline` | Adds a small text file (or a small file's bytes) to a concept, in a draft, directly in the tool call. Used for notes, configs and other short files, up to 256 KiB. |
+| `get_attachment` | Gives a file's size and type and a download link that lasts five minutes. For a small text file, it can also return the text itself, so your AI can read it. |
+| `move_attachment` | Moves a file to another concept, or renames it, and fixes every link to it. |
+| `purge_attachment` | Erases a file for good: its contents are removed from your memory and from every past version in the history, at once, without a draft. It can't be undone, and reverting brings back only a note that a file was removed. Any other file in the memory with exactly the same contents is erased with it. Only the memory's owners (for a team memory, the team's owners) can use it. |
+
 ## Tracking where facts came from
 
 | Tool | What it does for you |
@@ -61,9 +73,9 @@ Nothing your AI writes is visible until it publishes. Until then it sits in a dr
 | `sprawl` | Finds concepts that have grown too long or change too often, and suggests where to split them. |
 | `links_report` | Finds broken links, orphan concepts that nothing links to, and places that mention a concept without linking to it. |
 | `oldest` | Lists the concepts that have gone longest without being checked. |
-| `move_concept` | Moves or renames a concept and fixes every link to it. |
+| `move_concept` | Moves or renames a concept and fixes every link to it. Its attached files move with it, and links to them are fixed too. |
 | `split_concept` | Carves one section out of a long concept into a new concept of its own. |
-| `delete_concept` | Deletes a concept. It refuses while anything still links to it. |
+| `delete_concept` | Deletes a concept and its attached files. It refuses while anything still links to the concept or to one of its files. |
 | `repair_indexes` | Fills in missing contents pages and listings, as a draft you publish like any other change. |
 
 ## History
@@ -74,7 +86,7 @@ Nothing your AI writes is visible until it publishes. Until then it sits in a dr
 | `recent_changes` | Lists everything published across a memory, newest first, with the same details. It can narrow that to one person, or to changes since a given time. |
 | `revert` | Brings back an earlier version, as a new draft that you publish like any other change. It can be told which version you last saw; if someone has published the document since, it refuses and changes nothing. This also guards bringing back a deleted document. |
 
-Because every publish is kept in the history, an unwanted change can be undone. See [Review, undo and export](/how-to/guides/review-undo-export/).
+Because every publish is kept in the history, an unwanted change can be undone. The exception is a file erased with `purge_attachment`: that's gone from the history too, and can't be brought back. See [Review, undo and export](/how-to/guides/review-undo-export/).
 
 ## Feedback
 
@@ -92,9 +104,9 @@ Whether your AI app asks you before each tool runs depends on the app. Many apps
 
 Telekin tells your app what kind each tool is, and some apps use that to decide when to ask:
 
-- **Reading tools**, such as `guide`, `search`, `get_concept`, `history` and `recent_changes`, only look.
+- **Reading tools**, such as `guide`, `search`, `get_concept`, `get_attachment`, `history` and `recent_changes`, only look.
 - **Tools that add something**, such as `open_changeset`, `create_concept`, `add_source`, `log` and `question`, add to a draft without changing what's already there.
-- **Tools that change or remove existing content** are marked that way: `edit_document`, `replace_body`, `set_frontmatter`, `stamp`, `review`, `index`, `repair_indexes`, `remove_source`, `unquestion`, `revert`, `move_concept` and `split_concept`, as well as `delete_concept`, `discard` and `publish`. An app that asks before such tools will ask for these.
+- **Tools that change or remove existing content** are marked that way: `edit_document`, `replace_body`, `set_frontmatter`, `stamp`, `review`, `index`, `repair_indexes`, `remove_source`, `unquestion`, `revert`, `move_concept`, `split_concept`, `attach`, `attach_inline` and `move_attachment`, as well as `delete_concept`, `purge_attachment`, `discard` and `publish`. An app that asks before such tools will ask for these.
 - **`send_feedback`** is marked as reaching outside Telekin, since it sends your message to a form service.
 
-Apart from `publish`, and `discard` (which throws away part of a draft), the tools listed above as changing content only change your draft. Nothing in your memory changes until your AI publishes.
+Apart from `publish`, `discard` (which throws away part of a draft) and `purge_attachment` (which erases a file at once), the tools listed above as changing content only change your draft. Nothing else in your memory changes until your AI publishes.

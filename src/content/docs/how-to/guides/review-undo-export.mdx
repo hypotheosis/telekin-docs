@@ -34,6 +34,8 @@ Your AI looks the change up in the history and reverts it. The old version comes
 
 Your AI can tell the revert which version it last saw. If someone else published the concept since, the revert is then refused rather than overwriting their change, and your AI can look at the history again.
 
+A file that was purged (erased for good with `purge_attachment`) can't be brought back by reverting: the older version comes back with a note that the file was removed, but not the file.
+
 ## Export everything
 
 You can download a full copy of your memory yourself:
@@ -41,4 +43,4 @@ You can download a full copy of your memory yourself:
 1. In your Telekin console, open **Import & export**.
 2. Pick your memory and choose **Export .tar.gz**.
 
-You get a `.tar.gz` archive of your memory's folders and Markdown files, which any computer can open. What else to know about your data is in [Your data](/explanation/your-data/).
+You get a `.tar.gz` archive of your memory's folders and Markdown files, with every attached file in its concept's `.files` folder, which any computer can open. What else to know about your data is in [Your data](/explanation/your-data/).
