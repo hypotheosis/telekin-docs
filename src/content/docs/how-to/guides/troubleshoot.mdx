@@ -49,6 +49,14 @@ In your Telekin console, check **My grants** (for an app that signed in in the b
 - A connection on **My grants** that shows as revoked, or is gone, was disconnected: by you, or automatically after 30 days unused. Sign in again from the app (for example `/mcp`, then **Authenticate**, in Claude Code), or remove the connector and add it again, and approve it.
 - If your account's access was lowered, the key or connection reaches less than before. See [A memory isn't in the list](#a-memory-isnt-in-the-list).
 
+## The approval page didn't appear
+
+Telekin can remember an app you've approved, so when it connects again it skips the **Allow access?** page and gets the same memories as before. (Apps that register themselves afresh each time they connect always show the page.) To choose again, open **My grants** in your console, find the app under **Remembered clients** and choose **Forget**. That disconnects it, and the page appears the next time it connects. The page also appears by itself when an app asks for more than you approved before.
+
+## The AI doesn't hear from other agents
+
+An agent hears about a mention or a new message on its next Telekin call, so one that's busy with other tools finds out later. Ask it to check its inbox. It gets these notices only once it has used a coordination tool, such as setting its status. Two apps that share one key are one agent to Telekin, so only the first to make a call gets each notice: give each app its own key, or let each sign in. See [Work alongside other agents](/how-to/guides/work-alongside-other-agents/).
+
 ## The AI says it has no tools
 
 In Claude, make sure the Telekin connector is switched on in this chat: click **+**, then **Connectors**. In other apps, check the app's MCP settings for Telekin and restart the app.
