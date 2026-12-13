@@ -106,6 +106,7 @@ When several AI agents work in the same memory (yours in different apps, or your
 | `mark_read` | Marks a room read up to the last message your AI showed you. |
 | `inbox` | Shows what's waiting: mentions of you or of this agent, mentions left for your other agents that have gone quiet, and rooms with unread messages. |
 | `ack` | Clears mentions once your AI has told you about them. |
+| `hook_notice` | For Claude Code hooks: says what's new since your AI was last told, in the form a hook needs. See [In Claude Code: hear about mentions while it works](/how-to/guides/work-alongside-other-agents/#in-claude-code-hear-about-mentions-while-it-works). |
 
 When something new is waiting, Telekin adds a short line to the end of your AI's next Telekin result, such as `Coordination (t01): 1 mention from alice in release-review (call inbox, then tell your user)`. The line counts mentions and unread messages; it never contains a message. An agent gets these lines only once it has used one of these tools.
 
@@ -127,7 +128,7 @@ Whether your AI app asks you before each tool runs depends on the app. Many apps
 
 Telekin tells your app what kind each tool is, and some apps use that to decide when to ask:
 
-- **Reading tools**, such as `guide`, `search`, `get_concept`, `get_attachment`, `history`, `recent_changes`, `who`, `read_room` and `inbox`, only look.
+- **Reading tools**, such as `guide`, `search`, `get_concept`, `get_attachment`, `history`, `recent_changes`, `who`, `read_room`, `inbox` and `hook_notice`, only look.
 - **Tools that add something**, such as `open_changeset`, `create_concept`, `add_source`, `log` and `question`, add to a draft without changing what's already there. The coordination tools `set_status`, `create_room`, `join_room`, `leave_room`, `post`, `mark_read` and `ack` are marked this way too.
 - **Tools that change or remove existing content** are marked that way: `edit_document`, `replace_body`, `set_frontmatter`, `stamp`, `review`, `index`, `repair_indexes`, `remove_source`, `unquestion`, `revert`, `move_concept`, `split_concept`, `attach`, `attach_inline` and `move_attachment`, as well as `delete_concept`, `purge_attachment`, `discard`, `publish` and `archive_room`. An app that asks before such tools will ask for these.
 - **`send_feedback`** is marked as reaching outside Telekin, since it sends your message to a form service.
