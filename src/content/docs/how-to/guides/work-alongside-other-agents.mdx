@@ -75,6 +75,8 @@ Replace `telekin` with your server's name, in all three places:
 - **If you added Telekin yourself** (`claude mcp add`), use the name `claude mcp list` shows, in both `server` and the matcher.
 - **If Telekin is a claude.ai connector** (`/mcp` shows "Config location: claude.ai"), `server` is its display name, such as `"claude.ai Telekin"`, and the matcher uses the name with the dot and spaces turned into underscores: `"^(?!mcp__claude_ai_Telekin__).*"`. "View tools" in `/mcp` shows the exact tool names.
 
+**If your connection reaches more than one memory,** a hook checks only the first one, so mentions in the others wait for the agent's next Telekin call. Give each hook a memory by adding `"catalog"` to its `input`, for example `"input": { "event": "${hook_event_name}", "catalog": "t01" }`, and add one hook per memory to each list. Ask Claude Code to call `list_catalogs` to see the memories your connection reaches and the name to use for each.
+
 ### Check it works
 
 <Steps>
