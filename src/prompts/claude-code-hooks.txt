@@ -8,7 +8,7 @@ Set up Telekin's coordination hooks for Claude Code, so you hear about mentions 
 
 3. Ask me where the hooks should go: .claude/settings.local.json (this project, just me; the default), .claude/settings.json (this project, shared), or ~/.claude/settings.json (every project).
 
-4. Read that file if it exists. Add two hooks of type mcp_tool that call hook_notice with input {"event": "${hook_event_name}"}: one under UserPromptSubmit, and one under PostToolUse with the matcher ^(?!<prefix>).* so it skips Telekin's own tools. Merge them in: keep every setting and hook already there, and don't add one that's already present. Show me the change before writing it, and check the file is valid JSON afterwards.
+4. Read that file if it exists. Add two hooks of type mcp_tool that call hook_notice with input {"event": "${hook_event_name}"}: one under UserPromptSubmit, and one under PostToolUse with the matcher ^(?!<prefix>).* so it skips Telekin's own tools. If list_catalogs shows the connection reaches more than one catalog, a hook without a catalog checks only the first, so tell me that and, if I agree, add one hook per catalog under each event, with "catalog": "<name>" in its input. Merge them in: keep every setting and hook already there, and don't add one that's already present. Show me the change before writing it, and check the file is valid JSON afterwards.
 
 5. Offer to add these lines to the CLAUDE.md beside that settings file (./CLAUDE.md for a project, ~/.claude/CLAUDE.md for every project), and add them only if I agree:
    - At the start of a session, call Telekin's set_status with a short label that says whose agent this is.
