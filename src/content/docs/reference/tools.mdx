@@ -17,7 +17,7 @@ When you ask your AI to remember something, Telekin tells it to save it to your 
 |---|---|
 | `guide` | Gives your AI Telekin's instructions on how to use your memory: when to look, when to save, and how saving works. Telekin also sends these when a chat starts, but some AI apps, such as the Claude apps, don't pass them on, and keep most tools hidden until they're needed. Calling `guide` is how the AI reads them there. |
 | `search` | Looks for concepts (the pages in your memory) that match all of your words, and shows a short snippet of each hit. Asked to, it also searches the text of [files attached](#files-attached-to-a-concept) to your concepts, and lists those hits separately. |
-| `get_concept` | Reads one concept in full, or just one section of a long one. If the section isn't there, it lists the sections that are. It also lists the files attached to the concept. |
+| `get_concept` | Reads one concept in full, or just one section of a long one. If the section isn't there, it lists the sections that are. It also lists the files attached to the concept, and gives the concept's version number, which [a later edit can check against](#when-something-else-might-have-changed-it). |
 | `read_document` | Reads a folder's contents page (`index.md`), the change log (`log.md`) or the catalog's house rules (`AGENTS.md`). |
 | `list_catalogs` | Shows which catalogs your connection can reach, by name and display name, and which one is in use right now. |
 | `whoami` | Says who the AI is acting for: your account, whether it signed in or uses a key, what it can reach, its default catalog, and Telekin's current time. |
@@ -43,6 +43,12 @@ Nothing your AI writes is visible until it publishes. Until then it sits in a dr
 | `publish` | Makes the draft real, with a short message saying what changed. Your AI calls it on its own, once every edit has finished. It can also publish a draft that another of your own connections opened; the published changes are credited to the connection that publishes. |
 | `discard` | Throws away some or all of a draft. Published concepts are untouched. |
 | `list_changesets` | Finds your open drafts again, for example after a chat is lost. It also lists drafts that another of your own connections (another app, key or console session) left open in a memory this connection reaches. |
+
+### When something else might have changed it
+
+When your AI reads a concept, it also gets the concept's version number. It can hand that number back when it changes, moves or deletes the concept with `edit_document`, `replace_body`, `set_frontmatter`, `move_concept` or `delete_concept`. If someone has published the concept since, Telekin refuses the change straight away and leaves the draft as it was, so your AI can read the new version and try again.
+
+The check is optional. Without it, your AI finds out about most clashes later, when it publishes.
 
 ## Files attached to a concept
 
@@ -84,6 +90,7 @@ A concept can carry files, such as a diagram, a PDF or a config file. They're ke
 |---|---|
 | `history` | Lists every past version of a document, with the message, when, and who made it: the person whose account made the change, and the name tied to their key or connection. It can show only one person's changes, or only changes since a given time. A long history comes in pages, newest first, and your AI can step back through older ones until it reaches the first version. It also gives the document's latest version number, which `revert` can check against. |
 | `recent_changes` | Lists everything published across a memory, newest first, with the same details. It can narrow that to one person, or to changes since a given time. |
+| `changes` | Lists which pages were changed or deleted since a point your AI last checked, each one once. It's for an app or agent that keeps its own copy of your memory, so it can refresh only what changed. If Telekin can't give an exact list, it says so, and the copy should be read again in full. |
 | `revert` | Brings back an earlier version, as a new draft that you publish like any other change. It can be told which version you last saw; if someone has published the document since, it refuses and changes nothing. This also guards bringing back a deleted document. |
 
 Because every publish is kept in the history, an unwanted change can be undone. The exception is a file erased with `purge_attachment`: that's gone from the history too, and can't be brought back. See [Review, undo and export](/how-to/guides/review-undo-export/).
@@ -128,7 +135,7 @@ Whether your AI app asks you before each tool runs depends on the app. Many apps
 
 Telekin tells your app what kind each tool is, and some apps use that to decide when to ask:
 
-- **Reading tools**, such as `guide`, `search`, `get_concept`, `get_attachment`, `history`, `recent_changes`, `who`, `read_room`, `inbox` and `hook_notice`, only look.
+- **Reading tools**, such as `guide`, `search`, `get_concept`, `get_attachment`, `history`, `recent_changes`, `changes`, `who`, `read_room`, `inbox` and `hook_notice`, only look.
 - **Tools that add something**, such as `open_changeset`, `create_concept`, `add_source`, `log` and `question`, add to a draft without changing what's already there. The coordination tools `set_status`, `create_room`, `join_room`, `leave_room`, `post`, `mark_read` and `ack` are marked this way too.
 - **Tools that change or remove existing content** are marked that way: `edit_document`, `replace_body`, `set_frontmatter`, `stamp`, `review`, `index`, `repair_indexes`, `remove_source`, `unquestion`, `revert`, `move_concept`, `split_concept`, `attach`, `attach_inline` and `move_attachment`, as well as `delete_concept`, `purge_attachment`, `discard`, `publish` and `archive_room`. An app that asks before such tools will ask for these.
 - **`send_feedback`** is marked as reaching outside Telekin, since it sends your message to a form service.
