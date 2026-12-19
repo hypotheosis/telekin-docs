@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test scripts/*.test.mjs src/lib/*.test.mjs worker/*.test.mjs",
+    "test": "node --test scripts/*.test.mjs src/lib/*.test.mjs src/integrations/*.test.mjs worker/*.test.mjs",
     "check": "node scripts/check-indexing.mjs && node scripts/check-private.mjs && node scripts/check-last-checked.mjs",
     "check:consent": "node scripts/consent-browser.mjs"
   },
@@ -19,7 +19,8 @@
     "astro": "7.4.11",
     "forminit": "^0.2.4",
     "sharp": "^0.35.3",
-    "starlight-links-validator": "0.27.0"
+    "starlight-links-validator": "0.27.0",
+    "starlight-llms-txt": "0.12.0"
   },
   "devDependencies": {
     "wrangler": "4.160.1"
