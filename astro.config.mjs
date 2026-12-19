@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import starlightLinksValidator from 'starlight-links-validator';
+import starlightLlmsTxt from 'starlight-llms-txt';
+import llmsTxtExclude from './src/integrations/llms-txt-exclude.mjs';
 import { FEEDBACK_URL, SITE_URL } from './src/site-config.mjs';
 
 // The sitemap lists every page. Adding @astrojs/sitemap here stops Starlight
@@ -16,7 +18,10 @@ export default defineConfig({
     starlight({
       title: 'Telekin',
       description: 'A memory your AIs share, and you own.',
-      plugins: [starlightLinksValidator()],
+      // llms.txt, llms-full.txt and llms-small.txt for AI tools. The feedback page
+      // is a form, not docs: `exclude` drops it from llms-small.txt, and
+      // llmsTxtExclude (below) from llms-full.txt.
+      plugins: [starlightLinksValidator(), starlightLlmsTxt({ exclude: ['feedback'] })],
       customCss: ['./src/styles/forms.css'],
       components: {
         SocialIcons: './src/components/HeaderLinks.astro',
@@ -50,5 +55,6 @@ export default defineConfig({
         { label: 'Send feedback', link: FEEDBACK_URL },
       ],
     }),
+    llmsTxtExclude({ titles: ['Send feedback'] }),
   ],
 });
