@@ -17,12 +17,13 @@ export default defineConfig({
     sitemapIntegration,
     starlight({
       title: 'Telekin',
+      logo: { light: './src/assets/logo-light.svg', dark: './src/assets/logo-dark.svg', replacesTitle: true },
       description: 'A memory your AIs share, and you own.',
       // llms.txt, llms-full.txt and llms-small.txt for AI tools. The feedback page
       // is a form, not docs: `exclude` drops it from llms-small.txt, and
       // llmsTxtExclude (below) from llms-full.txt.
       plugins: [starlightLinksValidator(), starlightLlmsTxt({ exclude: ['feedback'] })],
-      customCss: ['./src/styles/forms.css'],
+      customCss: ['./src/styles/theme.css', './src/styles/forms.css'],
       components: {
         SocialIcons: './src/components/HeaderLinks.astro',
         // Adds HeyCatch analytics and its consent banner to every page.
