@@ -1,0 +1,40 @@
+/* The telekin.ai colour scheme, mapped onto Starlight's variables: keep it in step with
+   src/styles/global.css in telekin-site. Starlight's names are for dark mode, so in light
+   mode "white" is the darkest text and "black" is the page background. */
+:root {
+  --telekin-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
+  --sl-color-accent-low: #2a2150;
+  --sl-color-accent: #6b4fd8;
+  --sl-color-accent-high: #c9bdfb;
+  /* Dark mode is the docs' own (telekin.ai is light only), built from the site's ink. */
+  --sl-color-white: #fbfaf7;
+  --sl-color-gray-1: #eceae4;
+  --sl-color-gray-2: #c6c5c1;
+  --sl-color-gray-3: #92959b;
+  --sl-color-gray-4: #5a5e66;
+  --sl-color-gray-5: #363a41;
+  --sl-color-gray-6: #22252a;
+  --sl-color-black: #15171b;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #efebfb;
+  --sl-color-accent: #6b4fd8;
+  --sl-color-accent-high: #3a2690;
+  --sl-color-white: #15171b;   /* --ink */
+  --sl-color-gray-1: #262a30;
+  --sl-color-gray-2: #3f444c;  /* --ink-2 */
+  --sl-color-gray-3: #62676f;  /* a shade darker than --ink-3, for small text */
+  --sl-color-gray-4: #8f897d;  /* --line-input */
+  --sl-color-gray-5: #d8d3c7;  /* --line-strong */
+  --sl-color-gray-6: #efece4;
+  --sl-color-gray-7: #f6f4ee;
+  --sl-color-black: #fbfaf7;   /* --bg */
+}
+/* Serif headings, as on telekin.ai. */
+h1#_top,
+.hero h1,
+.sl-markdown-content :is(h1, h2, h3):not(:where(.not-content *)) {
+  font-family: var(--telekin-serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
